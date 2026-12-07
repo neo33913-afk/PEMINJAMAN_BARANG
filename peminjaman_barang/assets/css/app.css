@@ -1,0 +1,5 @@
+body { background: #f4f6f9; }
+.kartu-angka { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.kartu-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: #6c757d; }
+.tabel-scroll { max-height: 320px; overflow-y: auto; }
+.login-box { max-width: 380px; margin: 12vh auto 0; }

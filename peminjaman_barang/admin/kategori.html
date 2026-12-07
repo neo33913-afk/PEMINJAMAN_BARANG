@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelola Kategori</title>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+<nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark" data-aktif="kategori"></nav>
+
+<main class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Kelola Kategori</h4>
+    <button id="btnTambah" class="btn btn-primary">+ Tambah</button>
+  </div>
+  <div id="pesan" class="alert d-none" role="alert"></div>
+
+  <div class="row g-2 mb-3"></div>
+
+  <div class="card"><div class="table-responsive">
+    <table class="table table-sm table-hover align-middle mb-0">
+      <thead><tr><th>ID</th><th>Nama kategori</th><th>Deskripsi</th><th>Jumlah barang</th><th>Aksi</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div></div>
+  <div class="text-muted small mt-2" id="info"></div>
+</main>
+
+<div class="modal fade" id="modalForm" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="modalJudul"></h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+    </div>
+    <div class="modal-body">
+      <div id="modalPesan" class="alert alert-danger d-none" role="alert"></div>
+      <div class="mb-2"><label class="form-label" for="fNama">Nama kategori</label><input id="fNama" class="form-control" maxlength="50"></div>
+      <div class="mb-2"><label class="form-label" for="fDesk">Deskripsi</label><input id="fDesk" class="form-control" maxlength="255"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+      <button type="button" class="btn btn-primary" id="btnSimpan">Simpan</button>
+    </div>
+  </div></div>
+</div>
+
+<script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/kategori.js"></script>
+</body>
+</html>

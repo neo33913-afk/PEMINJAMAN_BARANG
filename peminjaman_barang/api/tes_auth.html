@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Tes Auth</title></head>
+<body style="font-family:sans-serif;max-width:720px;margin:20px auto">
+<h3>Tes Login (Fase 3)</h3>
+<input id="u" placeholder="username" value="admin">
+<input id="p" type="password" placeholder="password" value="admin123">
+<p>
+  <button onclick="login()">Login</button>
+  <button onclick="panggil('GET','me.php')">Cek /me</button>
+  <button onclick="panggil('GET','tes_role.php')">Tes khusus admin</button>
+  <button onclick="logout()">Logout</button>
+  <button onclick="tanpaToken()">Login tanpa CSRF</button>
+</p>
+<pre id="out"></pre>
+<script>
+let token = '';
+
+function tampil(status, j) {
+  document.getElementById('out').textContent = 'HTTP ' + status + '\n' + JSON.stringify(j, null, 2);
+}
+
+async function ambilToken() {
+  const r = await fetch('csrf.php', {credentials: 'same-origin'});
+  const j = await r.json();
+  token = j.data.csrf_token;
+}
+
+async function panggil(method, url, body) {
+  const h = {'Content-Type': 'application/json'};
+  if (method !== 'GET') h['X-CSRF-Token'] = token;
+  const r = await fetch(url, {
+    method: method, headers: h, credentials: 'same-origin',
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const j = await r.json();
+  if (j.data && j.data.csrf_token) token = j.data.csrf_token;
+  tampil(r.status, j);
+}
+
+async function login() {
+  await ambilToken();
+  await panggil('POST', 'login.php', {
+    username: document.getElementById('u').value,
+    password: document.getElementById('p').value
+  });
+}
+
+async function logout() { await panggil('POST', 'logout.php'); }
+
+async function tanpaToken() {
+  const r = await fetch('login.php', {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'same-origin',
+    body: JSON.stringify({username: document.getElementById('u').value, password: document.getElementById('p').value})
+  });
+  tampil(r.status, await r.json());
+}
+</script>
+</body>
+</html>
