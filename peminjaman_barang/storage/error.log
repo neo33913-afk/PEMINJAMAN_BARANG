@@ -1,0 +1,10 @@
+[2026-12-09 08:59:59] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'p.minta_kembali' in 'field list' @ peminjaman.php:116
+[2026-12-09 09:00:34] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'p.minta_kembali' in 'field list' @ peminjaman.php:116
+[2026-12-09 09:00:36] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'p.minta_kembali' in 'field list' @ peminjaman.php:116
+[2026-12-09 09:00:37] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'p.minta_kembali' in 'field list' @ peminjaman.php:116
+[2026-12-09 09:00:38] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'p.minta_kembali' in 'field list' @ peminjaman.php:116
+[2026-12-09 09:00:49] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'p.minta_kembali' in 'field list' @ peminjaman.php:116
+[2026-12-09 09:00:55] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'p.minta_kembali' in 'field list' @ peminjaman.php:116
+[2026-12-09 09:00:59] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'p.minta_kembali' in 'field list' @ peminjaman.php:116
+[2026-12-09 09:00:59] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'p.minta_kembali' in 'field list' @ peminjaman.php:116
+[2026-12-09 09:01:08] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'p.minta_kembali' in 'field list' @ peminjaman.php:116

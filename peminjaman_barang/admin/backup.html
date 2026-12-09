@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backup dan Restore</title>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+<nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark" data-aktif="backup" data-role="admin"></nav>
+
+<main class="container-fluid py-4">
+  <h4 class="mb-3">Backup dan Restore Database</h4>
+  <div id="pesan" class="alert d-none" role="alert"></div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-header">Buat backup</div><div class="card-body">
+        <p class="text-muted small mb-3">Menyimpan seluruh tabel, data, function, procedure, dan trigger ke folder <code>storage/backup</code>.</p>
+        <button id="btnBuat" class="btn btn-primary aksi-backup">Buat backup sekarang</button>
+      </div></div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-header">Restore dari file di komputer</div><div class="card-body">
+        <p class="text-muted small mb-2">Pilih file <code>.sql</code> hasil backup aplikasi ini. Seluruh data saat ini akan diganti. Cadangan otomatis dibuat lebih dulu.</p>
+        <input id="fileRestore" type="file" accept=".sql" class="form-control aksi-backup">
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card"><div class="card-header">Daftar backup di server</div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover align-middle mb-0">
+        <thead><tr><th>File</th><th>Dibuat</th><th>Ukuran</th><th>Aksi</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="text-muted small mt-2" id="info"></div>
+</main>
+
+<script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/backup.js"></script>
+</body>
+</html>

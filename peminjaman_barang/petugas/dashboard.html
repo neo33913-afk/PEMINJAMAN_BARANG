@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Petugas</title>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body class="tema-petugas">
+<nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark" data-aktif="dashboard" data-role="petugas"></nav>
+
+<main class="container-fluid py-4">
+  <section class="hero reveal">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div><h4><span class="titik-hidup"></span>Dashboard Petugas</h4><p id="heroSub">Pantau pengajuan dan pengembalian hari ini.</p></div>
+      <div>
+        <a class="btn btn-light btn-sm me-1" href="pinjamkan.html">Pinjamkan barang</a>
+        <a class="btn btn-outline-light btn-sm me-1" href="peminjaman.html?status=menunggu">Setujui pengajuan</a>
+        <a class="btn btn-outline-light btn-sm" href="peminjaman.html?status=minta_kembali">Proses pengembalian</a>
+      </div>
+    </div>
+  </section>
+  <div id="pesan" class="alert alert-danger d-none" role="alert"></div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-lg reveal"><a href="peminjaman.html?status=menunggu" class="kpi-link"><div class="card kpi" id="kartuMenunggu" style="--warna:#f59e0b"><div class="card-body"><div class="kartu-label">Menunggu persetujuan</div><div class="kartu-angka text-warning" id="kMenunggu">-</div></div></div></a></div>
+    <div class="col-6 col-lg reveal"><a href="peminjaman.html?status=minta_kembali" class="kpi-link"><div class="card kpi" id="kartuMinta" style="--warna:#0ea5e9"><div class="card-body"><div class="kartu-label">Pengajuan pengembalian</div><div class="kartu-angka text-info" id="kMinta">-</div></div></div></a></div>
+    <div class="col-6 col-lg reveal"><div class="card kpi" style="--warna:#4f46e5"><div class="card-body"><div class="kartu-label">Sedang dipinjam</div><div class="kartu-angka text-primary" id="kDisetujui">-</div></div></div></div>
+    <div class="col-6 col-lg reveal"><div class="card kpi border-danger" style="--warna:#ef4444"><div class="card-body"><div class="kartu-label">Sedang terlambat</div><div class="kartu-angka text-danger" id="kTerlambat">-</div></div></div></div>
+    <div class="col-6 col-lg reveal"><div class="card kpi" style="--warna:#64748b"><div class="card-body"><div class="kartu-label">Stok habis</div><div class="kartu-angka" id="bHabis">-</div><div class="text-muted small">dari <span id="bJenis">-</span> jenis barang</div></div></div></div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-6 reveal"><div class="card h-100"><div class="card-header">Status peminjaman</div><div class="card-body"><div id="donatStatus"></div></div></div></div>
+    <div class="col-lg-6 reveal"><div class="card h-100"><div class="card-header">Ketepatan waktu (yang sedang dipinjam)</div><div class="card-body"><div id="donatWaktu"></div></div></div></div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-6 reveal">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between"><span>Pengajuan menunggu</span><a class="small" href="peminjaman.html?status=menunggu">Lihat semua</a></div>
+        <div class="tabel-scroll"><table class="table table-sm table-hover mb-0">
+          <thead><tr><th>ID</th><th>Peminjam</th><th>Barang</th><th>Jml</th><th>Tgl pinjam</th></tr></thead>
+          <tbody id="tbMenunggu"></tbody></table></div>
+      </div>
+    </div>
+    <div class="col-lg-6 reveal">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between"><span>Belum kembali dan lewat tenggat</span><a class="small" href="laporan.html">Laporan</a></div>
+        <div class="tabel-scroll"><table class="table table-sm table-hover mb-0">
+          <thead><tr><th>ID</th><th>Peminjam</th><th>Telepon</th><th>Barang</th><th>Telat</th><th>Denda sementara</th></tr></thead>
+          <tbody id="tbTerlambat"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+<script>window.ROLE_HALAMAN = 'petugas';</script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/efek.js"></script>
+<script src="../assets/js/petugas-dashboard.js"></script>
+</body>
+</html>

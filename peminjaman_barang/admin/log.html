@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log Aktivitas</title>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+<nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark" data-aktif="log"></nav>
+
+<main class="container-fluid py-4">
+  <h4 class="mb-3">Log Aktivitas</h4>
+  <div id="pesan" class="alert d-none" role="alert"></div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-md-4"><label class="form-label" for="cariAkt">Aktivitas</label><input id="cariAkt" class="form-control" placeholder="Contoh: login, setujui"></div>
+    <div class="col-md-3"><label class="form-label" for="cariDari">Dari tanggal</label><input id="cariDari" type="date" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label" for="cariSampai">Sampai tanggal</label><input id="cariSampai" type="date" class="form-control"></div>
+    <div class="col-md-2 d-flex align-items-end"><button id="btnCari" class="btn btn-outline-secondary w-100">Terapkan</button></div>
+  </div>
+
+  <div class="card"><div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+      <thead><tr><th>Waktu</th><th>Pengguna</th><th>Aktivitas</th><th>Keterangan</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div></div>
+  <div class="d-flex justify-content-between align-items-center mt-2">
+    <div class="text-muted small" id="info"></div>
+    <div>
+      <button id="btnPrev" class="btn btn-outline-secondary btn-sm">Sebelumnya</button>
+      <button id="btnNext" class="btn btn-outline-secondary btn-sm">Berikutnya</button>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/log.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Admin</title>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body class="tema-admin">
+<nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark" data-aktif="dashboard"></nav>
+
+<main class="container-fluid py-4">
+  <section class="hero reveal">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div><h4>Dashboard Admin</h4><p id="heroSub">Ringkasan peminjaman, stok, dan akun.</p></div>
+      <div>
+        <a class="btn btn-light btn-sm me-1" href="peminjaman.html?status=menunggu">Setujui pengajuan</a>
+        <a class="btn btn-outline-light btn-sm" href="peminjaman.html?status=minta_kembali">Proses pengembalian</a>
+      </div>
+    </div>
+  </section>
+  <div id="pesan" class="alert alert-danger d-none" role="alert"></div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3 reveal"><div class="card kpi" style="--warna:#f59e0b"><div class="card-body"><div class="kartu-label">Menunggu persetujuan</div><div class="kartu-angka text-warning" id="kMenunggu">-</div></div></div></div>
+    <div class="col-6 col-lg-3 reveal"><a href="peminjaman.html?status=minta_kembali" class="kpi-link"><div class="card kpi" style="--warna:#0ea5e9"><div class="card-body"><div class="kartu-label">Pengajuan pengembalian</div><div class="kartu-angka text-info" id="kMinta">-</div></div></div></a></div>
+    <div class="col-6 col-lg-3 reveal"><div class="card kpi" style="--warna:#0e7c86"><div class="card-body"><div class="kartu-label">Sedang dipinjam</div><div class="kartu-angka text-primary" id="kDisetujui">-</div></div></div></div>
+    <div class="col-6 col-lg-3 reveal"><div class="card kpi border-danger" style="--warna:#ef4444"><div class="card-body"><div class="kartu-label">Sedang terlambat</div><div class="kartu-angka text-danger" id="kTerlambat">-</div></div></div></div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-5 reveal"><div class="card h-100"><div class="card-header">Status peminjaman</div><div class="card-body"><div id="donatStatus"></div></div></div></div>
+    <div class="col-lg-4 reveal"><div class="card h-100"><div class="card-header">Akun aktif</div><div class="card-body"><div id="donatAkun"></div></div></div></div>
+    <div class="col-lg-3 reveal">
+      <div class="card kpi mb-3" style="--warna:#8b5cf6"><div class="card-body"><div class="kartu-label">Total denda tercatat</div><div class="kartu-angka" id="kDenda" style="font-size:1.5rem">-</div></div></div>
+      <div class="card"><div class="card-body">
+        <div class="kartu-label mb-2">Barang</div>
+        <div>Jenis barang: <strong id="bJenis">-</strong></div>
+        <div>Total stok: <strong id="bStok">-</strong></div>
+        <div>Stok habis: <strong id="bHabis">-</strong></div></div></div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-6 reveal">
+      <div class="card">
+        <div class="card-header">Peminjaman terlambat (belum kembali)</div>
+        <div class="tabel-scroll"><table class="table table-sm table-hover mb-0">
+          <thead><tr><th>ID</th><th>Peminjam</th><th>Barang</th><th>Jml</th><th>Telat</th><th>Denda sementara</th></tr></thead>
+          <tbody id="tbTerlambat"></tbody></table></div>
+      </div>
+    </div>
+    <div class="col-lg-6 reveal">
+      <div class="card">
+        <div class="card-header">Aktivitas terbaru</div>
+        <div class="tabel-scroll"><table class="table table-sm table-hover mb-0">
+          <thead><tr><th>Waktu</th><th>User</th><th>Aktivitas</th><th>Keterangan</th></tr></thead>
+          <tbody id="tbLog"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/efek.js"></script>
+<script src="../assets/js/admin-dashboard.js"></script>
+</body>
+</html>

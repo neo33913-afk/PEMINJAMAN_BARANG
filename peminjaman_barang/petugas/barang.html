@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Barang</title>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+<nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark" data-aktif="barang" data-role="petugas"></nav>
+
+<main class="container-fluid py-4">
+  <h4 class="mb-3">Data Barang</h4>
+  <div id="pesan" class="alert d-none" role="alert"></div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-md-4"><input id="cariQ" class="form-control" placeholder="Cari nama atau kode barang"></div>
+    <div class="col-md-3"><select id="cariKat" class="form-select"><option value="">Semua kategori</option></select></div>
+    <div class="col-md-3"><select id="cariKondisi" class="form-select"><option value="">Semua kondisi</option><option>baik</option><option>rusak ringan</option><option>rusak berat</option></select></div>
+    <div class="col-md-2"><button id="btnCari" class="btn btn-outline-secondary w-100">Cari</button></div>
+  </div>
+
+  <div class="card"><div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+      <thead><tr><th>Kode</th><th>Nama barang</th><th>Kategori</th><th>Stok</th><th>Kondisi</th><th>Keterangan</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div></div>
+  <div class="text-muted small mt-2" id="info"></div>
+</main>
+
+<script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+<script>window.ROLE_HALAMAN = 'petugas';</script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/petugas-barang.js"></script>
+</body>
+</html>

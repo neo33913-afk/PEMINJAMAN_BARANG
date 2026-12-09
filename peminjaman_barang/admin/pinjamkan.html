@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pinjamkan Barang</title>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <style>
+    video#kamera { width: 100%; max-height: 260px; background: #000; border-radius: 8px; }
+    #scanInput { font-size: 1.1rem; padding: .7rem .9rem; border-width: 2px; border-color: var(--c-accent); }
+    .daftar-peminjam { max-height: 200px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+<nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark" data-aktif="pinjamkan"></nav>
+
+<main class="container-fluid py-4">
+  <div class="mb-3">
+    <h4 class="mb-0">Pinjamkan Barang</h4>
+    <div class="text-muted">Pilih peminjam, scan barcode barang, lalu pinjamkan. Langsung disetujui dan stok berkurang.</div>
+  </div>
+  <div id="pesan" class="alert d-none" role="alert"></div>
+
+  <div class="row g-3">
+    <div class="col-lg-5">
+      <div class="card mb-3"><div class="card-header">1. Peminjam</div><div class="card-body">
+        <div class="input-group mb-2">
+          <input id="qPeminjam" class="form-control" placeholder="Cari nama atau username" autocomplete="off" aria-label="Cari peminjam">
+          <button id="btnCariPeminjam" class="btn btn-outline-secondary" type="button">Cari</button>
+        </div>
+        <div id="daftarPeminjam" class="list-group daftar-peminjam mb-2"></div>
+        <div id="peminjamTerpilih" class="text-muted">Belum ada peminjam dipilih.</div>
+      </div></div>
+
+      <div class="card"><div class="card-header">2. Scan barang</div><div class="card-body">
+        <label class="form-label" for="scanInput">Scan barcode unit atau kode barang, lalu Enter</label>
+        <input id="scanInput" class="form-control" placeholder="Contoh: BRG-003-002" autocomplete="off">
+        <div class="mt-2">
+          <button id="btnKamera" class="btn btn-outline-secondary btn-sm" type="button">Scan pakai kamera</button>
+          <button id="btnStopKamera" class="btn btn-outline-danger btn-sm d-none" type="button">Matikan kamera</button>
+        </div>
+        <video id="kamera" class="mt-2 d-none" playsinline muted></video>
+        <div class="form-text mt-2">Setiap scan menambah 1 unit. Scan unit yang sama dua kali ditolak.</div>
+      </div></div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card"><div class="card-header">3. Barang yang dipinjamkan</div>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+          <thead><tr><th>Kode</th><th>Nama barang</th><th style="width:110px">Jumlah</th><th>Stok</th><th>Unit dipindai</th><th></th></tr></thead>
+          <tbody id="tbKeranjang"></tbody>
+        </table></div>
+        <div class="card-body border-top">
+          <div class="row g-2">
+            <div class="col-sm-4"><label class="form-label" for="tglPinjam">Tanggal pinjam</label><input id="tglPinjam" type="date" class="form-control"></div>
+            <div class="col-sm-4"><label class="form-label" for="tglKembali">Rencana kembali</label><input id="tglKembali" type="date" class="form-control"></div>
+            <div class="col-sm-4 d-flex align-items-end"><button id="btnKirim" class="btn btn-success w-100" type="button">Pinjamkan sekarang</button></div>
+          </div>
+          <div class="form-text mt-2">Terlambat dikenai denda Rp 2.000 per hari per unit. Maksimal 3 peminjaman aktif per peminjam; tiap jenis barang dihitung satu peminjaman.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+<script>window.ROLE_HALAMAN = 'admin';</script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/pinjamkan.js"></script>
+<script src="../assets/vendor/JsBarcode.all.min.js"></script>
+<script src="../assets/js/struk.js"></script>
+</body>
+</html>

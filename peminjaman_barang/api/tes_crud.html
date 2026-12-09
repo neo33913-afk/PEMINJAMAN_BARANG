@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Tes CRUD (Fase 4)</title></head>
+<body style="font-family:sans-serif;max-width:820px;margin:20px auto">
+<h3>Tes CRUD (Fase 4)</h3>
+
+<fieldset><legend>Login</legend>
+  <input id="u" placeholder="username" value="admin">
+  <input id="p" type="password" placeholder="password" value="admin123">
+  <button onclick="login()">Login</button>
+  <button onclick="kirim('POST','logout.php','')">Logout</button>
+  <button onclick="kirim('GET','me.php','')">/me</button>
+</fieldset>
+
+<fieldset><legend>Request</legend>
+  <select id="preset" onchange="isi()" style="width:100%"></select>
+  <p>
+    <select id="m"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select>
+    <input id="url" style="width:70%">
+    <button onclick="kirim(m.value, url.value, body.value)">Kirim</button>
+  </p>
+  <textarea id="body" rows="5" style="width:100%" placeholder="Body JSON (untuk POST/PUT/PATCH)"></textarea>
+</fieldset>
+<pre id="out"></pre>
+
+<script>
+var token = '';
+var P = [
+  ['-- pilih contoh request --', '', '', ''],
+  ['USERS: daftar', 'GET', 'users.php', ''],
+  ['USERS: cari "siswa"', 'GET', 'users.php?q=siswa', ''],
+  ['USERS: tambah petugas2', 'POST', 'users.php', '{"nama_lengkap":"Petugas Dua","username":"petugas2","password":"petugas2","role":"petugas","no_telp":"081200000009"}'],
+  ['USERS: tambah username kembar', 'POST', 'users.php', '{"nama_lengkap":"Coba","username":"admin","password":"abcdef","role":"peminjam"}'],
+  ['USERS: tambah data tidak valid', 'POST', 'users.php', '{"nama_lengkap":"","username":"a b","password":"123","role":"dewa"}'],
+  ['USERS: ubah id 5 (isi id sesuai hasil tambah)', 'PUT', 'users.php?id=5', '{"nama_lengkap":"Petugas Dua Baru","username":"petugas2","role":"petugas","no_telp":"081200000010"}'],
+  ['USERS: nonaktifkan id 5', 'PATCH', 'users.php?id=5&aksi=status', '{"status":"nonaktif"}'],
+  ['USERS: reset password id 5', 'PATCH', 'users.php?id=5&aksi=password', '{"password_baru":"rahasia123"}'],
+  ['USERS: nonaktifkan diri sendiri (id 1)', 'PATCH', 'users.php?id=1&aksi=status', '{"status":"nonaktif"}'],
+  ['USERS: hapus diri sendiri (id 1)', 'DELETE', 'users.php?id=1', ''],
+  ['USERS: hapus id 5', 'DELETE', 'users.php?id=5', ''],
+  ['KATEGORI: daftar', 'GET', 'kategori.php', ''],
+  ['KATEGORI: tambah', 'POST', 'kategori.php', '{"nama_kategori":"Alat Ukur","deskripsi":"Percobaan"}'],
+  ['KATEGORI: tambah kembar', 'POST', 'kategori.php', '{"nama_kategori":"Komputer"}'],
+  ['KATEGORI: hapus id 1 (masih dipakai)', 'DELETE', 'kategori.php?id=1', ''],
+  ['KATEGORI: hapus id 5', 'DELETE', 'kategori.php?id=5', ''],
+  ['BARANG: daftar', 'GET', 'barang.php', ''],
+  ['BARANG: cari "router"', 'GET', 'barang.php?q=router', ''],
+  ['BARANG: filter kategori 2, tersedia', 'GET', 'barang.php?id_kategori=2&tersedia=1', ''],
+  ['BARANG: detail id 3', 'GET', 'barang.php?id=3', ''],
+  ['BARANG: tambah TES-001', 'POST', 'barang.php', '{"id_kategori":1,"kode_barang":"TES-001","nama_barang":"Barang Uji","stok":4,"kondisi":"baik"}'],
+  ['BARANG: tambah stok negatif', 'POST', 'barang.php', '{"id_kategori":1,"kode_barang":"TES-002","nama_barang":"Uji","stok":-1}'],
+  ['BARANG: tambah kategori tidak ada', 'POST', 'barang.php', '{"id_kategori":99,"kode_barang":"TES-003","nama_barang":"Uji","stok":1}'],
+  ['BARANG: tambah kode kembar', 'POST', 'barang.php', '{"id_kategori":1,"kode_barang":"BRG-001","nama_barang":"Uji","stok":1}'],
+  ['BARANG: ubah id 9 (isi id sesuai hasil tambah)', 'PUT', 'barang.php?id=9', '{"id_kategori":1,"kode_barang":"TES-001","nama_barang":"Barang Uji Baru","stok":7,"kondisi":"rusak ringan"}'],
+  ['BARANG: hapus id 9', 'DELETE', 'barang.php?id=9', '']
+];
+var sel = document.getElementById('preset');
+P.forEach(function (x, i) { var o = document.createElement('option'); o.value = i; o.textContent = x[0]; sel.appendChild(o); });
+function isi() {
+  var x = P[sel.value];
+  document.getElementById('m').value = x[1] || 'GET';
+  document.getElementById('url').value = x[2];
+  document.getElementById('body').value = x[3];
+}
+function tampil(s, j) { document.getElementById('out').textContent = 'HTTP ' + s + '\n' + JSON.stringify(j, null, 2); }
+async function ambilToken() {
+  var r = await fetch('csrf.php', {credentials: 'same-origin'});
+  token = (await r.json()).data.csrf_token;
+}
+async function kirim(method, url, body) {
+  if (!url) return;
+  var h = {'Content-Type': 'application/json'};
+  if (method !== 'GET') h['X-CSRF-Token'] = token;
+  var r = await fetch(url, {method: method, headers: h, credentials: 'same-origin', body: (body && method !== 'GET') ? body : undefined});
+  var j = await r.json();
+  if (j.data && j.data.csrf_token) token = j.data.csrf_token;
+  tampil(r.status, j);
+}
+async function login() {
+  await ambilToken();
+  await kirim('POST', 'login.php', JSON.stringify({username: document.getElementById('u').value, password: document.getElementById('p').value}));
+}
+</script>
+</body>
+</html>

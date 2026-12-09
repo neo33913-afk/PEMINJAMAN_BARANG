@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan</title>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+<nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark" data-aktif="laporan"></nav>
+
+<main class="container-fluid py-4">
+  <!-- Kop & Judul (muncul saat cetak) -->
+  <div class="kop-laporan">
+    <div class="kop-logo" id="logoKiri"><img src="../assets/LOGO.jpg" alt="Logo"></div>
+    <div>
+      <div class="kop-instansi" id="namaInstansi">SMK PGRI 2 Ponorogo</div>
+      <div class="kop-alamat" id="alamatInstansi">Jl. Raya Ponorogo - Madiun (Jl. Soekarno-Hatta), Kertosari, Kec. Babadan, Kabupaten Ponorogo, Jawa Timur 63491</div>
+    </div>
+    <div class="kop-logo" id="logoKanan"><img src="../assets/LOGO.jpg" alt="Logo"></div>
+  </div>
+
+  <div class="judul-laporan kop-laporan-judul d-none"></div>
+  <div class="judul-laporan" style="display:none;" id="blokJudulCetak">
+    <h5 id="judulLaporanCetak">LAPORAN PEMINJAMAN BARANG</h5>
+    <div class="subjudul">Sistem Informasi Inventaris dan Peminjaman Barang Laboratorium</div>
+  </div>
+
+  <div class="meta-laporan">
+    <div><strong>Periode laporan:</strong> <span id="periodeCetak">Seluruh periode</span></div>
+    <div><strong>Tanggal cetak:</strong> <span id="tanggalCetak">-</span></div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+    <h4 class="mb-0">Laporan</h4>
+    <div>
+      <button id="btnCsv" class="btn btn-outline-secondary btn-sm">Unduh CSV</button>
+      <button id="btnCetak" class="btn btn-outline-secondary btn-sm">Cetak</button>
+    </div>
+  </div>
+  <div id="pesan" class="alert d-none" role="alert"></div>
+
+  <ul class="nav nav-tabs mb-3 no-print" id="tab">
+    <li class="nav-item"><button class="nav-link active" data-jenis="aktif" type="button">Sedang dipinjam</button></li>
+    <li class="nav-item"><button class="nav-link" data-jenis="keterlambatan" type="button">Keterlambatan</button></li>
+    <li class="nav-item"><button class="nav-link" data-jenis="denda" type="button">Denda per peminjam</button></li>
+    <li class="nav-item"><button class="nav-link" data-jenis="inventaris" type="button">Inventaris</button></li>
+  </ul>
+
+  <!-- 5 Kotak Ringkasan saat cetak -->
+  <div class="ringkas-cetak" id="ringkasCetak"></div>
+
+  <div class="card">
+    <div class="ringkas d-none" id="ringkas"></div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover align-middle">
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="text-muted small mt-2" id="info"></div>
+
+  <!-- Tanda tangan saat cetak -->
+  <div class="ttd-laporan">
+    <div class="ttd-kotak">
+      <div>Ponorogo, <span id="tglTtd">-</span></div>
+      <div>Mengetahui,</div>
+      <div>Kepala Laboratorium / Penanggung Jawab</div>
+      <div class="ttd-ruang"></div>
+      <div>(........................................)</div>
+      <div>NIP. ....................................</div>
+    </div>
+  </div>
+
+  <!-- Footer cetak -->
+  <div class="footer-cetak">
+    <div>Dokumen dibuat oleh Sistem LabPinjam.</div>
+    <div id="jumlahCetak">Jumlah: 0 data</div>
+  </div>
+</main>
+
+<script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/laporan.js"></script>
+</body>
+</html>
